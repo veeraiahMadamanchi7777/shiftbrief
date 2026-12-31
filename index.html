@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ShiftBrief</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>ShiftBrief</h1>
+    <p>Pick the old and new staff schedules. Check the columns, then compare. Messages are held when a row or name is unclear.</p>
+  </header>
+
+  <main>
+    <div class="files">
+      <section class="panel" id="old-panel" aria-labelledby="old-heading">
+        <h2 id="old-heading">Old schedule</h2>
+        <div class="drop" id="old-drop">
+          <label for="old-file">Choose or drop a .csv, .txt, .tsv or .xlsx file</label>
+          <input id="old-file" type="file" accept=".csv,.txt,.tsv,.xlsx">
+          <p class="file-name" id="old-file-name">No file chosen</p>
+        </div>
+        <p class="file-error" id="old-file-error" hidden></p>
+        <div class="sheet-row" id="old-sheet-row" hidden>
+          <label for="old-sheet">Sheet</label>
+          <select id="old-sheet"></select>
+        </div>
+        <div class="setup" id="old-setup" hidden>
+          <div class="field">
+            <label for="old-header">Header row</label>
+            <input id="old-header" type="number" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="old-map-employeeId">Employee ID</label>
+            <select id="old-map-employeeId"></select>
+          </div>
+          <div class="field">
+            <label for="old-map-name">Name</label>
+            <select id="old-map-name"></select>
+          </div>
+          <div class="field">
+            <label for="old-map-date">Date</label>
+            <select id="old-map-date"></select>
+          </div>
+          <div class="field">
+            <label for="old-map-start">Start</label>
+            <select id="old-map-start"></select>
+          </div>
+          <div class="field">
+            <label for="old-map-end">End</label>
+            <select id="old-map-end"></select>
+          </div>
+          <div class="field">
+            <label for="old-map-role">Role</label>
+            <select id="old-map-role"></select>
+          </div>
+          <div class="field">
+            <label for="old-date-order">Date order</label>
+            <select id="old-date-order">
+              <option value="auto">Auto</option>
+              <option value="DMY">Day first</option>
+              <option value="MDY">Month first</option>
+            </select>
+          </div>
+          <h3>Preview</h3>
+          <div class="preview-wrap">
+            <table id="old-preview"></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="new-panel" aria-labelledby="new-heading">
+        <h2 id="new-heading">New schedule</h2>
+        <div class="drop" id="new-drop">
+          <label for="new-file">Choose or drop a .csv, .txt, .tsv or .xlsx file</label>
+          <input id="new-file" type="file" accept=".csv,.txt,.tsv,.xlsx">
+          <p class="file-name" id="new-file-name">No file chosen</p>
+        </div>
+        <p class="file-error" id="new-file-error" hidden></p>
+        <div class="sheet-row" id="new-sheet-row" hidden>
+          <label for="new-sheet">Sheet</label>
+          <select id="new-sheet"></select>
+        </div>
+        <div class="setup" id="new-setup" hidden>
+          <div class="field">
+            <label for="new-header">Header row</label>
+            <input id="new-header" type="number" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="new-map-employeeId">Employee ID</label>
+            <select id="new-map-employeeId"></select>
+          </div>
+          <div class="field">
+            <label for="new-map-name">Name</label>
+            <select id="new-map-name"></select>
+          </div>
+          <div class="field">
+            <label for="new-map-date">Date</label>
+            <select id="new-map-date"></select>
+          </div>
+          <div class="field">
+            <label for="new-map-start">Start</label>
+            <select id="new-map-start"></select>
+          </div>
+          <div class="field">
+            <label for="new-map-end">End</label>
+            <select id="new-map-end"></select>
+          </div>
+          <div class="field">
+            <label for="new-map-role">Role</label>
+            <select id="new-map-role"></select>
+          </div>
+          <div class="field">
+            <label for="new-date-order">Date order</label>
+            <select id="new-date-order">
+              <option value="auto">Auto</option>
+              <option value="DMY">Day first</option>
+              <option value="MDY">Month first</option>
+            </select>
+          </div>
+          <h3>Preview</h3>
+          <div class="preview-wrap">
+            <table id="new-preview"></table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <fieldset>
+        <legend>Message times</legend>
+        <label><input type="radio" name="time-format" value="24" checked> 24-hour</label>
+        <label><input type="radio" name="time-format" value="12"> 12-hour</label>
+      </fieldset>
+      <button type="button" id="compare">Compare schedules</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="results"></div>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="xlsx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
